@@ -1,1 +1,35 @@
+name: CI
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Permisos mínimos: el workflow solo puede leer el repositorio.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Requiere package-lock.json en el repositorio (ver README, paso 2).
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      # Falla si hay vulnerabilidades altas/críticas en dependencias de producción.
+      - run: npm run audit:prod
