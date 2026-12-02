@@ -1,0 +1,64 @@
+{
+  "name": "Inscription",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "apellidos": {
+      "type": "string",
+      "title": "Apellidos"
+    },
+    "telefono": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "actividad": {
+      "type": "string",
+      "title": "Actividad",
+      "enum": [
+        "funcional"
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "title": "Estado",
+      "enum": [
+        "pendiente",
+        "confirmado",
+        "pagado",
+        "lista_espera"
+      ],
+      "default": "pendiente"
+    },
+    "mensaje": {
+      "type": "string",
+      "title": "Mensaje"
+    }
+  },
+  "required": [
+    "nombre",
+    "apellidos",
+    "telefono",
+    "actividad"
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
